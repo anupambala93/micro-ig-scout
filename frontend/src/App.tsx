@@ -101,7 +101,6 @@ function App() {
                 setError('This niche seems to not have a lot of valuable creators for you to pursue.');
               }
               setLoading(false);
-              fetchBalance();
             }
           } catch (e) {
             console.error('Error parsing stream line:', e);
@@ -112,6 +111,7 @@ function App() {
       setError(err.message || 'Something went wrong. Please check your API key or connection.')
     } finally {
       setLoading(false)
+      fetchBalance()
     }
   }
 
@@ -202,7 +202,7 @@ function App() {
             <div className="md:col-span-1">
               <button
                 onClick={handleSearch}
-                disabled={loading}
+                disabled={loading || (balance !== null && balance.amount <= 0)}
                 className="btn-primary w-full disabled:opacity-50"
               >
                 {loading ? 'Searching...' : 'Find Creators'}
@@ -289,6 +289,17 @@ function App() {
             Found {results.length} creators. No more micro-influencers found in recent posts.
           </div>
         )}
+        {/* Out of Balance Message */}
+        {balance && balance.amount <= 0 && (
+          <div className="mt-12 mb-8 bg-red-500/10 border border-red-500/20 rounded-2xl p-6 text-center">
+            <h3 className="text-xl font-bold text-red-400 mb-2">Wow, you guys are fast! 🚀</h3>
+            <p className="text-slate-300">
+              This tool has become much more popular than originally intended. We have currently exhausted our API tokens for the backend. 
+              We'll be replenishing the balance as soon as possible, so please check back in a little while!
+            </p>
+          </div>
+        )}
+
       </div>
     </div>
   )
