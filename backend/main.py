@@ -142,8 +142,8 @@ async def search_creators(req: SearchRequest):
                         processed_usernames.add(username)
                 
                 scanned_media_count += len(items)
-                # Safety exit: if no token found OR we hit the same token OR we've scanned 5000 posts
-                if not page_token or page_token == prev_token or scanned_media_count > 5000: break
+                # Safety exit: if no token found OR we hit the same token OR we've scanned 1000 posts
+                if not page_token or page_token == prev_token or scanned_media_count > 1000: break
                 
 
 
